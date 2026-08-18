@@ -1,0 +1,182 @@
+/* ============================================================
+   comments.css — the guestbook: a short form and a running list
+   of notes, styled like small stacked cards.
+   ============================================================ */
+
+.comments {
+  padding: var(--space-6) 0;
+}
+
+.comments__content {
+  max-width: var(--content-width);
+  display: flex;
+  flex-direction: column;
+}
+
+.comments__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.comments__hint {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--ink-soft);
+  max-width: 32rem;
+}
+
+/* ---------- form ---------- */
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.comment-form input,
+.comment-form textarea {
+  width: 100%;
+  border: 1px solid var(--cloud);
+  background: var(--paper-raised);
+  color: var(--ink);
+  padding: 0.85rem 1rem;
+  border-radius: 2px;
+  resize: vertical;
+}
+
+.comment-form input::placeholder,
+.comment-form textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.comment-form__submit {
+  align-self: flex-start;
+  background: var(--sea);
+  color: #ffffff;
+  border: 0;
+  padding: 0.85rem 1.75rem;
+  border-radius: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.comment-form__submit:hover {
+  background: var(--sea-deep);
+}
+.comment-form__submit:active {
+  transform: translateY(1px);
+}
+
+.comment-form__error {
+  color: #b3261e;
+  font-size: 0.875rem;
+  margin: 0;
+  min-height: 1.25em;
+}
+
+/* ---------- list ---------- */
+.comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.comment-card {
+  background: var(--paper-raised);
+  border-left: 3px solid var(--sea);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  animation: comment-card-in 0.4s ease both;
+}
+
+@keyframes comment-card-in {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comment-card {
+    animation: none;
+  }
+}
+
+.comment-card__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+}
+
+.comment-card__name {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.comment-card__time {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.comment-card__message {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.comment-list__empty {
+  color: var(--ink-soft);
+  font-style: italic;
+  margin: 0;
+}
+.comment-list__empty[hidden] {
+  display: none;
+}
+
+/* ---------- closing verse ---------- */
+.verse {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--cloud);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: left;
+}
+
+.verse__photo {
+  flex-shrink: 0;
+  width: 8rem;
+  height: 8rem;
+  object-fit: cover;
+  box-shadow: 0 10px 22px -10px rgba(13, 16, 21, 0.4), 0 2px 6px rgba(13, 16, 21, 0.16);
+}
+
+.verse__ref {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sea);
+  margin: 0 0 var(--space-2);
+}
+
+.verse__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 3vw, 1.625rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+@media (max-width: 30rem) {
+  .verse {
+    flex-direction: column;
+    text-align: center;
+  }
+}

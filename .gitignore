@@ -1,0 +1,10 @@
+# Fotos originales sin optimizar (la página usa las versiones
+# comprimidas en imagenes/web/, generadas con optimize_images.py)
+/imagenes/*.jpg
+/imagenes/*.JPG
+/imagenes/*.png
+/imagenes/*.jpeg
+
+# cache intermedio de base64 de las fuentes, se regenera con
+# build_artifact.py a partir de los .woff2
+fonts/*.b64

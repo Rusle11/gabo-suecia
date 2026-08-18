@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gabo se va a Suecia</title>
+  <meta name="description" content="Cuenta regresiva para la partida de Gabo a Suecia, con mapa del destino y mensajes de despedida." />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/sweden.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+  <link rel="stylesheet" href="css/comments.css" />
+</head>
+<body>
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="hero">
+    <div class="hero__intro">
+      <h1 class="hero__title">Gabo se va a <span class="hero__title-accent">Suecia</span></h1>
+      <p class="hero__subtitle">
+        Dentro de poco cambia lo de siempre por un vuelo largo y un país nuevo.
+        Esto es lo que queda.
+      </p>
+    </div>
+
+    <div class="countdown tabular" id="countdown">
+      <div class="countdown__unit">
+        <span class="countdown__value" data-unit="days">00</span>
+        <span class="countdown__label">Días</span>
+      </div>
+      <span class="countdown__sep" aria-hidden="true">:</span>
+      <div class="countdown__unit">
+        <span class="countdown__value" data-unit="hours">00</span>
+        <span class="countdown__label">Horas</span>
+      </div>
+      <span class="countdown__sep" aria-hidden="true">:</span>
+      <div class="countdown__unit">
+        <span class="countdown__value" data-unit="minutes">00</span>
+        <span class="countdown__label">Min</span>
+      </div>
+      <span class="countdown__sep" aria-hidden="true">:</span>
+      <div class="countdown__unit">
+        <span class="countdown__value" data-unit="seconds">00</span>
+        <span class="countdown__label">Seg</span>
+      </div>
+    </div>
+    <p class="visually-hidden" id="countdown-done" hidden>¡Gabo ya está en Suecia!</p>
+
+    <button class="scroll-cue" id="scroll-cue" type="button">
+      <span class="scroll-cue__label">El destino</span>
+      <span class="scroll-cue__arrow" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <!-- ======================= SUECIA ======================= -->
+  <section class="sweden reveal" id="sweden">
+    <div class="sweden__cross" aria-hidden="true"></div>
+    <div class="container sweden__content">
+      <p class="eyebrow eyebrow--inverse">El destino</p>
+      <h2 class="sweden__title">Suecia lo espera</h2>
+      <p class="sweden__text">
+        Un país nuevo, un idioma nuevo y <strong>ocho husos horarios</strong> menos
+        de excusa para no llamar. Aquí está, en el mapa, para que se note lo lejos
+        que se va a ir.
+      </p>
+      <div class="sweden__map-frame">
+        <img
+          class="sweden__map"
+          src="imagenes/web/mapa_suecia.jpg"
+          alt="Mapa de los condados de Suecia, con Estocolmo marcado en la costa este"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= GALERÍA =======================
+       5 fotos fijas, ancladas a la pared con un alfiler — sin
+       marco ni pie de foto, la foto es lo único que se ve. -->
+  <section class="gallery reveal" id="gallery">
+    <div class="container gallery__content">
+      <p class="eyebrow">Recuerdos</p>
+      <h2 class="gallery__title">Un vistazo atrás</h2>
+
+      <div class="gallery__grid">
+        <figure class="pinned-photo">
+          <span class="pinned-photo__pin" aria-hidden="true"></span>
+          <img class="pinned-photo__media" src="imagenes/web/foto_grupal_1.jpg" alt="Foto grupal" loading="lazy" />
+        </figure>
+
+        <figure class="pinned-photo">
+          <span class="pinned-photo__pin" aria-hidden="true"></span>
+          <img class="pinned-photo__media" src="imagenes/web/foto_vertical_1.jpg" alt="Foto vertical" loading="lazy" />
+        </figure>
+
+        <figure class="pinned-photo">
+          <span class="pinned-photo__pin" aria-hidden="true"></span>
+          <img class="pinned-photo__media" src="imagenes/web/foto_grupal_2.jpg" alt="Foto grupal" loading="lazy" />
+        </figure>
+
+        <figure class="pinned-photo">
+          <span class="pinned-photo__pin" aria-hidden="true"></span>
+          <img class="pinned-photo__media" src="imagenes/web/foto_vertical_2.jpg" alt="Foto vertical" loading="lazy" />
+        </figure>
+
+        <figure class="pinned-photo">
+          <span class="pinned-photo__pin" aria-hidden="true"></span>
+          <img class="pinned-photo__media" src="imagenes/web/foto_grupal_3.jpg" alt="Foto grupal" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= COMENTARIOS ======================= -->
+  <section class="comments reveal" id="comments">
+    <div class="container comments__content">
+      <p class="eyebrow">Deja tu mensaje</p>
+      <h2 class="comments__title">Antes de que se vaya...</h2>
+      <p class="comments__hint">
+        Escríbele algo a Gabo — una despedida, un recuerdo, una amenaza de visita.
+        Tu mensaje se guarda en este navegador, así que por ahora solo tú lo verás aquí.
+      </p>
+
+      <form class="comment-form" id="comment-form" novalidate>
+        <label for="comment-name" class="visually-hidden">Tu nombre</label>
+        <input id="comment-name" name="name" type="text" placeholder="Tu nombre" maxlength="40" required />
+
+        <label for="comment-message" class="visually-hidden">Tu mensaje</label>
+        <textarea id="comment-message" name="message" placeholder="Escribe tu mensaje para Gabo..." maxlength="400" rows="3" required></textarea>
+
+        <p class="comment-form__error" id="comment-error" role="alert"></p>
+        <button class="comment-form__submit" type="submit">Enviar mensaje</button>
+      </form>
+
+      <ul class="comment-list" id="comment-list"></ul>
+      <p class="comment-list__empty" id="comment-empty" hidden>Aún no hay mensajes. ¡Sé el primero en escribir!</p>
+
+      <figure class="verse">
+        <img class="verse__photo" src="imagenes/web/foto_versiculo.jpg" alt="" loading="lazy" />
+        <div class="verse__text">
+          <p class="verse__ref">Salmo 121:7-8</p>
+          <blockquote class="verse__quote">
+            <p>
+              «Jehová te guardará de todo mal; él guardará tu alma.<br />
+              Jehová guardará tu salida y tu entrada desde ahora y para siempre.»
+            </p>
+          </blockquote>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <script src="js/countdown.js" defer></script>
+  <script src="js/comments.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
