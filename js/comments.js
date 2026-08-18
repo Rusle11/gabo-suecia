@@ -2,41 +2,13 @@
 // comments.js — the guestbook.
 //
 // Comments are read/written through a small "store" with two
-// methods: list() and add(comment). Today `store` points at
-// localStorageStore, so messages only stay on the visitor's own
-// browser. To share comments across every visitor once this page
-// is on real hosting (Firebase can't run inside a published
-// Claude Artifact — its sandbox blocks all external network
-// calls), swap the `store` constant below for the one built in
-// js/firebase-comments.example.js. Nothing else in this file
-// needs to change, since both stores expose the same list/add
-// shape.
+// methods: list() and add(comment) — see firebase-store.js and
+// local-store.js. Loaded as a module (index.html uses
+// <script type="module">) so it can import one.
 // ============================================================
 
-const STORAGE_KEY = "gabo-suecia:comments";
-
-const localStorageStore = {
-  async list() {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const comments = raw ? JSON.parse(raw) : [];
-    return comments.sort((a, b) => b.createdAt - a.createdAt);
-  },
-  async add(comment) {
-    const comments = raw_getAll();
-    comments.push(comment);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
-    return comment;
-  },
-};
-
-function raw_getAll() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : [];
-}
-
-// EDIT ME when moving to real hosting: swap for the Firebase
-// store documented in js/firebase-comments.example.js.
-const store = localStorageStore;
+import { firebaseStore as store } from "./firebase-store.js";
+// import { localStore as store } from "./local-store.js";
 
 const RELATIVE_UNITS = [
   { limit: 60, divisor: 1, unit: "second" },

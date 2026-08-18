@@ -942,44 +942,32 @@ function initCountdown() {
 document.addEventListener("DOMContentLoaded", initCountdown);
 
 // ============================================================
-// comments.js — the guestbook.
-//
-// Comments are read/written through a small "store" with two
-// methods: list() and add(comment). Today `store` points at
-// localStorageStore, so messages only stay on the visitor's own
-// browser. To share comments across every visitor once this page
-// is on real hosting (Firebase can't run inside a published
-// Claude Artifact — its sandbox blocks all external network
-// calls), swap the `store` constant below for the one built in
-// js/firebase-comments.example.js. Nothing else in this file
-// needs to change, since both stores expose the same list/add
-// shape.
+// comments-artifact.js — same guestbook behaviour as comments.js,
+// but with the localStorage store inlined instead of imported.
+// Used only by build_artifact.py when assembling the published
+// Claude Artifact: that sandbox blocks all outside network calls,
+// so it can never use firebase-store.js like the real hosted site
+// (index.html + comments.js) does.
 // ============================================================
 
 const STORAGE_KEY = "gabo-suecia:comments";
 
-const localStorageStore = {
+function getAllLocalComments() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  return raw ? JSON.parse(raw) : [];
+}
+
+const store = {
   async list() {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const comments = raw ? JSON.parse(raw) : [];
-    return comments.sort((a, b) => b.createdAt - a.createdAt);
+    return getAllLocalComments().sort((a, b) => b.createdAt - a.createdAt);
   },
   async add(comment) {
-    const comments = raw_getAll();
+    const comments = getAllLocalComments();
     comments.push(comment);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
     return comment;
   },
 };
-
-function raw_getAll() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : [];
-}
-
-// EDIT ME when moving to real hosting: swap for the Firebase
-// store documented in js/firebase-comments.example.js.
-const store = localStorageStore;
 
 const RELATIVE_UNITS = [
   { limit: 60, divisor: 1, unit: "second" },

@@ -39,7 +39,11 @@ comments_css = (css_dir / "comments.css").read_text(encoding="utf-8")
 combined_css = "\n".join([base_css, hero_css, sweden_css, gallery_css, comments_css])
 
 countdown_js = (js_dir / "countdown.js").read_text(encoding="utf-8")
-comments_js = (js_dir / "comments.js").read_text(encoding="utf-8")
+# comments-artifact.js (not comments.js) — the hosted comments.js
+# imports firebase-store.js, which needs a network call the
+# Artifact sandbox blocks. comments-artifact.js is the same
+# guestbook UI with the localStorage store inlined instead.
+comments_js = (js_dir / "comments-artifact.js").read_text(encoding="utf-8")
 main_js = (js_dir / "main.js").read_text(encoding="utf-8")
 combined_js = "\n".join([countdown_js, comments_js, main_js])
 
@@ -48,7 +52,7 @@ body_html = (root / "index.html").read_text(encoding="utf-8")
 body_html = re.search(r"<body>(.*)</body>", body_html, re.S).group(1)
 # drop the external stylesheet links and script tags (inlined separately)
 body_html = re.sub(r'\s*<link rel="stylesheet"[^>]*>\n?', "", body_html)
-body_html = re.sub(r'\s*<script src="js/[^"]*" defer></script>\n?', "", body_html)
+body_html = re.sub(r'\s*<script[^>]*\ssrc="js/[^"]*"[^>]*></script>\n?', "", body_html)
 
 # inline every local photo as a base64 data URI — the Artifact
 # sandbox blocks the remote-image loading a normal <img src="..."> relies on
@@ -61,6 +65,14 @@ def inline_image(match):
 
 
 body_html = re.sub(r'src="imagenes/web/([^"]+)"', inline_image, body_html)
+
+# the hosted site's comments are shared (Firebase); the Artifact's
+# are local-only (sandbox blocks Firebase) — the hint text must
+# say so accurately in each build
+body_html = body_html.replace(
+    "Todos los que visiten esta página van a poder leer tu mensaje.",
+    "Tu mensaje se guarda en este navegador, así que por ahora solo tú lo verás aquí.",
+)
 
 artifact = f"""<meta charset="UTF-8">
 <title>Gabo se va a Suecia</title>
