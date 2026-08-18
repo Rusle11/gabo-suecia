@@ -66,14 +66,6 @@ def inline_image(match):
 
 body_html = re.sub(r'src="imagenes/web/([^"]+)"', inline_image, body_html)
 
-# the hosted site's comments are shared (Firebase); the Artifact's
-# are local-only (sandbox blocks Firebase) — the hint text must
-# say so accurately in each build
-body_html = body_html.replace(
-    "Todos los que visiten esta página van a poder leer tu mensaje.",
-    "Tu mensaje se guarda en este navegador, así que por ahora solo tú lo verás aquí.",
-)
-
 artifact = f"""<meta charset="UTF-8">
 <title>Gabo se va a Suecia</title>
 <style>
