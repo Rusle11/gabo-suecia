@@ -22,13 +22,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 34rem;
+  width: 100%;
+  max-width: 68rem;
 }
 
 .hero__title {
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.4vw, 1.1rem);
+  font-size: clamp(2.35rem, 6.5vw, 5.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: nowrap;
+}
+
+.hero__title-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero__title-accent {
@@ -39,13 +51,13 @@
 }
 
 .hero__subtitle {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-3) 0 0;
   color: var(--hero-ink-soft);
-  font-size: 1.0625rem;
-  max-width: 28rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.35rem);
+  max-width: 36rem;
 }
 
-/* ---------- countdown ---------- */
+/* ---------- countdown & clocks ---------- */
 .countdown {
   display: flex;
   align-items: baseline;
@@ -92,6 +104,64 @@
 .countdown--done .countdown__value {
   color: var(--sun);
   -webkit-text-stroke: 1px var(--hero-ink);
+}
+
+/* ---------- dual live clocks ---------- */
+.clocks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  width: 100%;
+  max-width: 68rem;
+  margin: var(--space-3) 0;
+}
+
+.clock-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.clock-unit__value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(2.65rem, 7.8vw, 5.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--hero-ink);
+}
+
+.clock-unit__value--accent {
+  color: var(--hero-accent);
+}
+
+.clock-unit__label {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 2.2vw, 1.0625rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hero-ink-soft);
+  font-weight: 600;
+}
+
+.clocks__divider {
+  width: 1px;
+  height: clamp(3.5rem, 8vw, 5.5rem);
+  background: var(--hero-divider);
+}
+
+@media (max-width: 600px) {
+  .clocks {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .clocks__divider {
+    width: 3rem;
+    height: 1px;
+  }
 }
 
 /* ---------- scroll cue ---------- */

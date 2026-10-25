@@ -43,33 +43,47 @@
   height: clamp(2.5rem, 7vw, 6rem);
 }
 
-.sweden__content {
+.sweden__cards {
   position: relative;
   z-index: 1; /* always above .sweden__cross, whatever the viewport does to its layout */
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  max-width: var(--content-width);
-  background: rgba(4, 32, 59, 0.72);
-  backdrop-filter: blur(6px);
-  padding: var(--space-4) var(--space-3);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: var(--wide-width);
   margin: 0 auto;
+  align-items: stretch;
 }
 
-.eyebrow--inverse {
-  color: var(--sea-ink);
-  opacity: 0.75;
+.sweden__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: rgba(3, 24, 46, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.sweden__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .sweden__title {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
   color: #ffffff;
+  line-height: 1.1;
 }
 
 .sweden__text {
   margin: 0;
-  max-width: 36rem;
   font-size: 1.0625rem;
+  line-height: 1.5;
   color: var(--sea-ink);
 }
 
@@ -80,12 +94,16 @@
 
 .sweden__map-frame {
   position: relative;
-  margin-top: var(--space-2);
+  margin-top: auto;
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: var(--sea-deep);
   aspect-ratio: 1 / 1;
-  max-width: 26rem;
+  width: 100%;
+  max-width: 24rem;
+  margin-left: auto;
+  margin-right: auto;
   overflow: hidden;
+  border-radius: 4px;
 }
 
 .sweden__map {
@@ -93,8 +111,38 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  /* the source map is a bright multicolour county map — desaturate
-     it so it sits inside the panel instead of fighting the flag
-     blue/yellow palette */
+}
+
+.sweden__map--filtered {
   filter: saturate(0.45) brightness(0.92) contrast(1.05);
+}
+
+/* Full uncropped photo frame for Ikea and real photos */
+.sweden__photo-frame {
+  position: relative;
+  margin: auto auto; /* vertically and horizontally centered in the card */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 27rem;
+  overflow: hidden;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sweden__photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .sweden__cards {
+    grid-template-columns: 1fr;
+    max-width: 30rem;
+    gap: var(--space-4);
+  }
 }

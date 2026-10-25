@@ -17,38 +17,28 @@
   <!-- ======================= HERO ======================= -->
   <section class="hero" id="hero">
     <div class="hero__intro">
-      <h1 class="hero__title">Gabo se va a <span class="hero__title-accent">Suecia</span></h1>
+      <h1 class="hero__title">
+        <span class="hero__title-line">Gabo se fue,</span>
+        <span class="hero__title-accent hero__title-line">todo está perdido</span>
+      </h1>
       <p class="hero__subtitle">
-        Dentro de poco cambia lo de siempre por un vuelo largo y un país nuevo.
-        Esto es lo que queda.
+        ...pero aquí puedes ver la hora en Suecia.
       </p>
     </div>
 
-    <div class="countdown tabular" id="countdown">
-      <div class="countdown__unit">
-        <span class="countdown__value" data-unit="days">00</span>
-        <span class="countdown__label">Días</span>
+    <div class="clocks tabular" id="clocks">
+      <div class="clock-unit">
+        <span class="clock-unit__value" id="clock-chile">00:00:00</span>
+        <span class="clock-unit__label">Chile</span>
       </div>
-      <span class="countdown__sep" aria-hidden="true">:</span>
-      <div class="countdown__unit">
-        <span class="countdown__value" data-unit="hours">00</span>
-        <span class="countdown__label">Horas</span>
-      </div>
-      <span class="countdown__sep" aria-hidden="true">:</span>
-      <div class="countdown__unit">
-        <span class="countdown__value" data-unit="minutes">00</span>
-        <span class="countdown__label">Min</span>
-      </div>
-      <span class="countdown__sep" aria-hidden="true">:</span>
-      <div class="countdown__unit">
-        <span class="countdown__value" data-unit="seconds">00</span>
-        <span class="countdown__label">Seg</span>
+      <div class="clocks__divider" aria-hidden="true"></div>
+      <div class="clock-unit">
+        <span class="clock-unit__value clock-unit__value--accent" id="clock-sweden">00:00:00</span>
+        <span class="clock-unit__label">Suecia</span>
       </div>
     </div>
-    <p class="visually-hidden" id="countdown-done" hidden>¡Gabo ya está en Suecia!</p>
 
-    <button class="scroll-cue" id="scroll-cue" type="button">
-      <span class="scroll-cue__label">El destino</span>
+    <button class="scroll-cue" id="scroll-cue" type="button" aria-label="Ver más">
       <span class="scroll-cue__arrow" aria-hidden="true"></span>
     </button>
   </section>
@@ -56,21 +46,38 @@
   <!-- ======================= SUECIA ======================= -->
   <section class="sweden reveal" id="sweden">
     <div class="sweden__cross" aria-hidden="true"></div>
-    <div class="container sweden__content">
-      <p class="eyebrow eyebrow--inverse">El destino</p>
-      <h2 class="sweden__title">Suecia lo espera</h2>
-      <p class="sweden__text">
-        Un país nuevo, un idioma nuevo, ocho husos horarios y
-        <strong>12.681 kilómetros de diferencia</strong>. No podías ir a un
-        lugar más cerca.
-      </p>
-      <div class="sweden__map-frame">
-        <img
-          class="sweden__map"
-          src="imagenes/web/mapa_suecia.jpg"
-          alt="Mapa de los condados de Suecia, con Estocolmo marcado en la costa este"
-          loading="lazy"
-        />
+    <div class="container sweden__cards">
+      <div class="sweden__content">
+        <div class="sweden__header">
+          <h2 class="sweden__title">Suecia su nuevo hogar</h2>
+          <p class="sweden__text">
+            Un país nuevo, un idioma nuevo, ocho husos horarios y
+            <strong>12.681 kilómetros de diferencia</strong>. No podías ir a un
+            lugar más cerca.
+          </p>
+        </div>
+        <div class="sweden__map-frame">
+          <img
+            class="sweden__map sweden__map--filtered"
+            src="imagenes/web/mapa_suecia.jpg"
+            alt="Mapa de los condados de Suecia, con Estocolmo marcado en la costa este"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="sweden__content">
+        <div class="sweden__header">
+          <h2 class="sweden__title">Su nueva casa</h2>
+        </div>
+        <div class="sweden__photo-frame">
+          <img
+            class="sweden__photo"
+            src="imagenes/web/ikea.jpg"
+            alt="IKEA - Su nueva casa"
+            loading="lazy"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -80,7 +87,7 @@
        marco ni pie de foto, la foto es lo único que se ve. -->
   <section class="gallery reveal" id="gallery">
     <div class="container gallery__content">
-      <h2 class="gallery__title">Te extrañaremos colizon</h2>
+      <h2 class="gallery__title">Te extrañamos colizon</h2>
 
       <div class="gallery__grid">
         <figure class="pinned-photo">
@@ -114,8 +121,7 @@
   <!-- ======================= COMENTARIOS ======================= -->
   <section class="comments reveal" id="comments">
     <div class="container comments__content">
-      <p class="eyebrow">Deja tu mensaje</p>
-      <h2 class="comments__title">Antes de que se vaya...</h2>
+      <h2 class="comments__title">Deja tu mensaje</h2>
       <p class="comments__hint">
         Escríbele algo a Gabo — una despedida, un recuerdo, una amenaza de visita.
       </p>
@@ -149,7 +155,7 @@
     </div>
   </section>
 
-  <script src="js/countdown.js" defer></script>
+  <script src="js/clocks.js" defer></script>
   <script type="module" src="js/comments.js"></script>
   <script src="js/main.js" defer></script>
 </body>
